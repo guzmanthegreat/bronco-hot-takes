@@ -10,6 +10,7 @@ import {
 } from "firebase/firestore";
 import { db } from "../firebase/config.js";
 
+// src/services/postService.js
 export async function createPost({ title, text, tags, user }) {
   const post = {
     title: title.trim(),
@@ -30,7 +31,7 @@ export async function getRecentPosts(sortMode = "recent", maxPosts = 50) {
   const postsQuery = query(
     collection(db, "posts"),
     orderBy(sortMode === "trending" ? "score" : "createdAt", "desc"),
-    limit(maxPosts)
+    limit(maxPosts),
   );
   const snapshot = await getDocs(postsQuery);
   return snapshot.docs.map((post) => ({ id: post.id, ...post.data() }));
@@ -39,7 +40,7 @@ export async function getRecentPosts(sortMode = "recent", maxPosts = 50) {
 export async function getPostsByAuthor(authorId) {
   const postsQuery = query(
     collection(db, "posts"),
-    where("authorId", "==", authorId)
+    where("authorId", "==", authorId),
   );
   const snapshot = await getDocs(postsQuery);
   return snapshot.docs
