@@ -1,19 +1,40 @@
-# bronco-hot-takes
-A social campus platform where Cal Poly Pomona students anonymously share hot takes, vote, and discuss opinions about campus life.
+# Bronco Hot Takes
 
-## Table of Contents
+A full-stack campus discussion platform where Cal Poly Pomona students can anonymously share opinions, vote on posts, and discuss campus life.
 
-- [Contributors](#contributors)
-- [Running Locally](#running-locally)
-- [Team Development Workflow](#team-development-workflow)
-  - [Before You Start](#before-you-start)
-  - [While You Work](#while-you-work)
-  - [Before Opening a Pull Request](#before-opening-a-pull-request)
-  - [Review and Completion](#review-and-completion)
-  - [What Depends on What](#what-depends-on-what)
-- [Task → File Map](#task--file-map)
+[Live Demo](https://broncohottakes.onrender.com) · [GitHub Repository](https://github.com/guzmanthegreat/bronco-hot-takes)
 
-# Contributors
+## What We Built
+
+Bronco Hot Takes gives students a space to share anonymous opinions about campus life and participate in community discussions.
+
+The platform currently includes:
+
+- Anonymous hot-take posts
+- Voting and discussion features
+- User profiles
+- Post detail pages
+- Login and signup pages
+- Responsive navigation
+- Custom 404 and error handling
+- A deployed production environment
+
+## Tech Stack
+
+React · JavaScript · Vite · Firebase · Node.js · Render · GitHub
+
+## Screenshots
+
+### Home Feed
+
+![Home feed](docs/screenshots/home-feed.png)
+
+### Create a Post
+
+![Create post page](docs/screenshots/create-post.png)
+
+## Contributors
+
 - Josh Guzman
 - Miranda Rendon
 - Trung Tran
@@ -21,81 +42,66 @@ A social campus platform where Cal Poly Pomona students anonymously share hot ta
 - Danica Jacutin
 - Eulalia Pedro Andres
 
-# Running Locally
-Requires Node 20.19+ (Node 22 recommended).
+## How We Worked
+
+This project was developed collaboratively by a six-person team. We used GitHub Projects to organize tasks, feature branches to isolate changes, and pull requests for code review and testing.
+
+Our development process included:
+
+- Assigning and tracking tasks through GitHub Projects
+- Moving tasks through In Progress, Blocked, and Done stages
+- Creating focused branches for individual features
+- Testing changes locally before opening pull requests
+- Reviewing and testing pull requests with teammates
+- Keeping commits and changes focused on specific tasks
+- Connecting related pull requests and project tasks when possible
+
+## Project Structure
+
+The main application routes include:
+
+| Route              | Purpose       |
+| ------------------ | ------------- |
+| `/`                | Home feed     |
+| `/login`           | Login page    |
+| `/signup`          | Signup page   |
+| `/new`             | Create a post |
+| `/post/:id`        | Post details  |
+| `/profile/:userId` | User posts    |
+| Any other route    | 404 page      |
+
+## Running Locally
+
+This project requires Node 20.19 or later. Node 22 is recommended.
 
 ```sh
 npm install
-cp .env.example .env   # only needed once Firebase is wired up
-npm run dev            # opens at http://localhost:5173
+cp .env.example .env
+npm run dev
 ```
 
-Current routes:
+The application will run locally at:
 
-| Route | Page |
-|---|---|
-| `/` | Feed (`Home.jsx`) |
-| `/login`, `/signup` | Login, Signup |
-| `/new` | Create post |
-| `/post/:id` | Post detail |
-| `/profile/:userId` | User's posts |
-| anything else | 404 |
+```text
+http://localhost:5173
+```
 
-# Team Development Workflow
+## Task-to-File Map
 
-We use GitHub Projects to track tasks and GitHub pull requests to review code. If you are new to GitHub, follow these steps for every coding task.
+| Task                   | Files                                                           |
+| ---------------------- | --------------------------------------------------------------- |
+| Login page             | `src/pages/Login.jsx`                                           |
+| Signup page            | `src/pages/Signup.jsx`                                          |
+| Feed page              | `src/pages/Home.jsx`, `src/utils/sampleData.js`                 |
+| Post card              | `src/components/PostCard.jsx`, `src/components/VoteButtons.jsx` |
+| Create-post form       | `src/pages/NewPost.jsx`                                         |
+| Post detail page       | `src/pages/PostDetail.jsx`                                      |
+| Reply components       | `src/components/ReplyForm.jsx`, `src/components/ReplyList.jsx`  |
+| Navbar user menu       | `src/components/Navbar.jsx`, `src/context/AuthContext.jsx`      |
+| 404 and error boundary | `src/pages/NotFound.jsx`, `src/components/ErrorBoundary.jsx`    |
 
-## Before you start
+## Project Goal
 
-1. Open the task assigned to you in GitHub Projects.
-2. Move it to **In Progress**.
-3. Pull the latest code from the `main` branch.
-4. Create a new branch for your task, such as `login-form` or `firebase-setup`.
-5. Run the app locally and make sure it works before changing anything.
+The first complete user flow is:
 
-## While you work
-
-- Work only on the task assigned to you.
-- Keep your changes small and focused.
-- Do not commit directly to `main`.
-- Ask for help if you are blocked for about 30 minutes.
-- Move the task to **Blocked** and explain the problem if you cannot continue.
-
-## Before opening a pull request
-
-- Test your feature locally.
-- Make sure the app still starts and builds.
-- Check that you did not include passwords, private keys, or private files.
-- Commit and push your branch.
-- Open a pull request and explain what you changed.
-- Link the pull request to the GitHub issue when possible.
-
-## Review and completion
-
-1. Another teammate reviews the pull request.
-2. Another teammate tests the feature.
-3. Fix any problems they find.
-4. Merge the pull request after it is approved and working.
-5. Move the GitHub task to **Done**.
-
-## What depends on what
-
-- Firebase must be connected before authentication and database features can use it.
-- The authentication service must be ready before the login and signup forms can fully work.
-- The Firestore post service must be ready before the feed can display real posts.
-- The first complete flow is: **Sign up → log in → create a post → save it → refresh → see it in the feed**.
-
-# Task → File Map
-Which files each task touches. All routes are already set up in `src/App.jsx`, so you shouldn't need to edit it.
-
-| Task | Files to touch |
-|---|---|
-| Login page | `src/pages/Login.jsx` |
-| Signup page | `src/pages/Signup.jsx` |
-| Feed page | `src/pages/Home.jsx`, `src/utils/sampleData.js` |
-| Post card | `src/components/PostCard.jsx`, `src/components/VoteButtons.jsx` |
-| Create-post form | `src/pages/NewPost.jsx` |
-| Post detail page | `src/pages/PostDetail.jsx` |
-| Reply components | `src/components/ReplyForm.jsx`, `src/components/ReplyList.jsx`, `src/utils/sampleData.js` |
-| Navbar user menu | `src/components/Navbar.jsx`, `src/context/AuthContext.jsx` |
-| 404 and error boundary | `src/pages/NotFound.jsx`, `src/components/ErrorBoundary.jsx` |
+**Sign up → log in → create a post → save it → refresh → see it in the feed**
